@@ -309,7 +309,13 @@ class PerformanceCollector:
 
         Returns:
             Performance report
+
+        Raises:
+            ValueError: If there are active requests in progress or no metrics recorded
         """
+        if len(self._active_requests) > 0:
+            raise ValueError('Cannot generate report with active requests in progress')
+
         if len(self._metrics) == 0:
             raise ValueError('No metrics recorded')
 
